@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Guzmán;Gregory;;;
+FN:Gregory Guzmán
+ORG:J&G Soluciones
+TITLE:Fundador
+TEL;TYPE=CELL,VOICE,pref:+18299753029
+URL:https://j-gsoluciones.vercel.app/
+ADR;TYPE=WORK:;;;Santo Domingo;;;República Dominicana
+NOTE:Electricidad\, plomería\, decoración y remodelaciones. Lunes a sábados 7:00 AM - 10:00 PM.
+END:VCARD

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101114" />
+  <title>Gregory Guzmán | J&G Soluciones</title>
+  <meta name="description" content="Tarjeta digital de J&G Soluciones: guarda el contacto de Gregory Guzmán o descarga su tarjeta." />
+  <meta property="og:title" content="Gregory Guzmán | J&G Soluciones" />
+  <meta property="og:description" content="Electricidad, plomería, decoración y remodelaciones en Santo Domingo. Guarda mi contacto y compártelo." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://j-gsoluciones.vercel.app/tarjeta.html" />
+  <meta property="og:image" content="https://j-gsoluciones.vercel.app/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://j-gsoluciones.vercel.app/tarjeta.html" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    :root { --bg:#101114; --card:#191b20; --line:#2a2d35; --text:#f4f1ea; --muted:#a9adb8; --gold:#d8b46a; --green:#25d366; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(1200px 600px at 50% -10%, #1d2030 0%, var(--bg) 60%); color:var(--text); font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif; display:flex; justify-content:center; padding:32px 16px; }
+    main { width:100%; max-width:420px; text-align:center; }
+    .logo { width:120px; height:auto; margin:0 auto 8px; display:block; }
+    h1 { font-size:1.6rem; margin:8px 0 2px; letter-spacing:.2px; }
+    .role { color:var(--gold); font-weight:600; margin:0 0 4px; }
+    .tag { color:var(--muted); margin:0 0 24px; font-size:.95rem; }
+    .preview { width:100%; border-radius:12px; border:1px solid var(--line); box-shadow:0 12px 32px rgba(0,0,0,.45); margin-bottom:20px; display:block; }
+    .actions { display:grid; gap:12px; }
+    .btn { display:flex; align-items:center; justify-content:center; gap:10px; padding:15px 18px; border-radius:12px; font-weight:700; font-size:1rem; text-decoration:none; border:1px solid var(--line); color:var(--text); background:var(--card); cursor:pointer; transition:transform .15s, border-color .15s; }
+    .btn:hover { transform:translateY(-2px); border-color:var(--gold); }
+    .btn.primary { background:var(--gold); color:#14120c; border-color:var(--gold); }
+    .btn.wa { background:var(--green); color:#06210f; border-color:var(--green); }
+    .divider { color:var(--muted); font-size:.8rem; margin:10px 0 2px; text-transform:uppercase; letter-spacing:1.5px; }
+    .info { margin-top:26px; color:var(--muted); font-size:.9rem; line-height:1.7; }
+    .info a { color:var(--text); text-decoration:none; }
+    @media (prefers-reduced-motion:reduce){ .btn{transition:none} .btn:hover{transform:none} }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="/logo-transparent.png" alt="J&G Soluciones" />
+    <h1>Gregory Guzmán</h1>
+    <p class="role">Fundador · J&amp;G Soluciones</p>
+    <p class="tag">Electricidad, plomería, decoración y remodelaciones en Santo Domingo.</p>
+
+    <img class="preview" src="/tarjeta-jg.png" alt="Tarjeta de contacto de J&G Soluciones" />
+
+    <div class="actions">
+      <button class="btn primary" id="share" type="button">Compartir esta tarjeta</button>
+      <a class="btn wa" id="wa-share" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button class="btn" id="copy" type="button">Copiar enlace</button>
+      <div class="divider">Guardar</div>
+      <a class="btn" href="/gregory-guzman.vcf" download="Gregory-Guzman-JG-Soluciones.vcf">Guardar contacto en el teléfono</a>
+      <a class="btn" href="/tarjeta-jg.png" download="Tarjeta-JG-Soluciones.png">Descargar la tarjeta (imagen)</a>
+      <button class="btn" id="both" type="button">Descargar ambos</button>
+      <div class="divider">Contacto directo</div>
+      <a class="btn wa" href="https://wa.me/18299753029" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn" href="tel:+18299753029">Llamar al 829-975-3029</a>
+      <a class="btn" href="/">Ver la página web</a>
+    </div>
+
+    <p class="info">Lunes a sábados, 7:00 AM – 10:00 PM<br />Santo Domingo, República Dominicana</p>
+  </main>
+
+  <script>
+    var PAGE = 'https://j-gsoluciones.vercel.app/tarjeta.html';
+    var MSG = 'Te comparto la tarjeta de J&G Soluciones (electricidad, plomería y remodelaciones en Santo Domingo). Guarda el contacto aquí: ';
+    var waShare = document.getElementById('wa-share');
+    waShare.href = 'https://wa.me/?text=' + encodeURIComponent(MSG + PAGE);
+
+    var shareBtn = document.getElementById('share');
+    shareBtn.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: 'J&G Soluciones', text: MSG, url: PAGE }).catch(function () {});
+      } else {
+        copyLink();
+      }
+    });
+
+    var copyBtn = document.getElementById('copy');
+    function copyLink() {
+      var done = function () { copyBtn.textContent = '¡Enlace copiado!'; setTimeout(function () { copyBtn.textContent = 'Copiar enlace'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PAGE).then(done, function () { window.prompt('Copia este enlace:', PAGE); });
+      } else { window.prompt('Copia este enlace:', PAGE); }
+    }
+    copyBtn.addEventListener('click', copyLink);
+
+    // "Descargar ambos": dispara las dos descargas una tras otra.
+    document.getElementById('both').addEventListener('click', function () {
+      var files = [
+        ['/gregory-guzman.vcf', 'Gregory-Guzman-JG-Soluciones.vcf'],
+        ['/tarjeta-jg.png', 'Tarjeta-JG-Soluciones.png']
+      ];
+      files.forEach(function (f, i) {
+        setTimeout(function () {
+          var a = document.createElement('a');
+          a.href = f[0]; a.download = f[1];
+          document.body.appendChild(a); a.click(); a.remove();
+        }, i * 400);
+      });
+    });
+  </script>
+</body>
+</html>
